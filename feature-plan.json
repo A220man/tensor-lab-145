@@ -49,7 +49,7 @@
       "acceptance": [
         "Parse target application source code \u2713",
         "Generate CLI commands for discovered functions \u2713",
-        "Validate generated CLI executes correctly - in_progress"
+        "Validate generated CLI executes correctly \u2713"
       ],
       "implementation": [
         "backend/main.py"
