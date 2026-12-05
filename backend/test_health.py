@@ -67,3 +67,34 @@ def test_analyze_generates_commands_from_naming_convention():
         assert params[0]["type"] == "str"
     finally:
         os.unlink(tmp.name)
+
+
+def test_get_click_option_name_bare():
+    """Test get_click_option_name handles bare @click.option decorator."""
+    import ast
+    from backend.main import get_click_option_name
+
+    # Test bare @click.option (without parentheses) - as a string, then parse
+    # We need to properly create the AST. Let's use a different approach:
+    # Create a minimal module with the decorator
+    code_1 = "@click.option\n\ndef greet(): pass"
+    tree_1 = ast.parse(code_1)
+    decorator_1 = tree_1.body[0].decorator_list[0]
+    result_1 = get_click_option_name(decorator_1)
+    assert result_1 == "option", f"Expected 'option', got {result_1!r}"
+
+    # Test @click.option with argument
+    code_2 = "@click.option('--name')\n\ndef greet2(name): pass"
+    tree_2 = ast.parse(code_2)
+    decorator_2 = tree_2.body[0].decorator_list[0]
+    result_2 = get_click_option_name(decorator_2)
+    assert result_2 == "name", f"Expected 'name', got {result_2!r}"
+
+    # Test @option (bare, no click.) should return None
+    code_3 = "@option\n\ndef greet3(): pass"
+    tree_3 = ast.parse(code_3)
+    decorator_3 = tree_3.body[0].decorator_list[0]
+    result_3 = get_click_option_name(decorator_3)
+    assert result_3 is None, f"Expected None, got {result_3!r}"
+
+    print("All assertions passed!")

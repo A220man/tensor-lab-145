@@ -97,9 +97,9 @@ def get_click_option_name(decorator: ast.AST) -> Optional[str]:
             if isinstance(decorator.value, ast.Name) and decorator.value.id == "click":
                 # Extract from args if this is actually a Call wrapped as Attribute (unusual)
                 # or from the decorator structure
-                # For @click.option alone: no args, return None
+                # For @click.option alone: return "option" to indicate click option decorator
                 # For @click.option("--name"): would be Call, handled below
-                return None
+                return "option"
             # Handle bare @option (not under click.)
             if decorator.attr == "option" and not isinstance(decorator.value, ast.Name):
                 return None
