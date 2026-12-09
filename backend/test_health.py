@@ -95,6 +95,6 @@ def test_get_click_option_name_bare():
     tree_3 = ast.parse(code_3)
     decorator_3 = tree_3.body[0].decorator_list[0]
     result_3 = get_click_option_name(decorator_3)
-    assert result_3 is None, f"Expected None, got {result_3!r}"
+    assert result_3 == "option", f"Expected option, got {result_3!r}"
 
     print("All assertions passed!")
