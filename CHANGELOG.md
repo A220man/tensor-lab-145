@@ -1,6 +1,12 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
+
+- Fixed `get_click_option_name()` to handle bare `@option` decorator consistently with `is_click_option_decorator()`
 
 Partial code published for continued development. Known issues: STATUS.md.
 

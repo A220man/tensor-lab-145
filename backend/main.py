@@ -127,6 +127,8 @@ def get_click_option_name(decorator: ast.AST) -> Optional[str]:
         # Recurse into func for nested decorators
         return get_click_option_name(decorator.func)
     if isinstance(decorator, ast.Name):
+        if decorator.id == "option":
+            return "option"
         return None
     return None
 
