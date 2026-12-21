@@ -46,13 +46,17 @@ def is_cli_decorator(decorator: ast.AST) -> bool:
     # Handle ast.Attribute (e.g., @click.command, @app.command, @typer.run)
     if isinstance(decorator, ast.Attribute):
         attr_name = decorator.attr
-        if attr_name in ("command", "run", "argument", "option"):
-            return True
         # Check for click.command, click.group, typer.Typer, etc.
         if isinstance(decorator.value, ast.Name):
             module_name = decorator.value.id
             if module_name in ("click", "typer", "argparse") and attr_name in ("command", "group", "Typer", "ArgumentParser"):
                 return True
+        # Check for bare @command, @run, @argument (without module prefix)
+        if attr_name in ("command", "run", "argument"):
+            return True
+        # Check for @click.option, @typer.option, @argparse.option
+        if attr_name == "option" and isinstance(decorator.value, ast.Name) and decorator.value.id in ("click", "typer", "argparse"):
+            return True
     # Handle ast.Call (e.g., @click.command(), @app.command())
     if isinstance(decorator, ast.Call):
         return is_cli_decorator(decorator.func)

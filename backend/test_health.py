@@ -98,3 +98,60 @@ def test_get_click_option_name_bare():
     assert result_3 == "option", f"Expected option, got {result_3!r}"
 
     print("All assertions passed!")
+
+
+def test_is_cli_decorator_and_is_click_option_decorator():
+    """Test is_cli_decorator and is_click_option_decorator handle various patterns."""
+    import ast
+    from backend.main import is_cli_decorator, is_click_option_decorator
+
+    # is_cli_decorator tests - CLI framework decorators
+    cli_tests = [
+        # (code, expected_is_cli, description)
+        ('@click.command', True, 'click.command'),
+        ('@click.group', True, 'click.group'),
+        ('@app.command', True, 'app.command'),
+        ('@typer.run', True, 'typer.run'),
+        ('@command', True, 'bare command'),
+        ('@run', True, 'bare run'),
+        ('@option', False, 'bare option (not click/) - is_cli_decorator'),
+        ('@staticmethod', False, 'staticmethod'),
+        ('@classmethod', False, 'classmethod'),
+        ('@property', False, 'property'),
+    ]
+
+    for code, expected, desc in cli_tests:
+        tree = ast.parse(code + '\n\ndef f(): pass')
+        decorator = tree.body[0].decorator_list[0]
+        result = is_cli_decorator(decorator)
+        assert result == expected, f"{desc}: expected is_cli_decorator={expected}, got {result}"
+
+    # is_click_option_decorator tests - @click.option and bare @option
+    click_opt_tests = [
+        # (code, expected_is_click_opt, description)
+        ('@click.option', True, 'click.option'),
+        ('@click.option("--name")', True, 'click.option with arg'),
+        ('@option', True, 'bare option (not click.) - is_click_option_decorator'),
+        ('@option("--name")', True, 'bare option with arg'),
+        ('@staticmethod', False, 'staticmethod'),
+        ('@classmethod', False, 'classmethod'),
+    ]
+
+    for code, expected, desc in click_opt_tests:
+        tree = ast.parse(code + '\n\ndef f(): pass')
+        decorator = tree.body[0].decorator_list[0]
+        result = is_click_option_decorator(decorator)
+        assert result == expected, f"{desc}: expected is_click_option_decorator={expected}, got {result}"
+
+    # Cross-verification: verify the relationship between the two functions
+    # @click.command is CLI but not click.option
+    tree = ast.parse('@click.command\n\ndef f(): pass')
+    decorator = tree.body[0].decorator_list[0]
+    assert is_cli_decorator(decorator) == True, '@click.command should be is_cli_decorator'
+    assert is_click_option_decorator(decorator) == False, '@click.command should NOT be is_click_option_decorator'
+
+    # @click.option is click.option but not CLI decorator (per current implementation)
+    tree = ast.parse('@click.option\n\ndef f(): pass')
+    decorator = tree.body[0].decorator_list[0]
+    assert is_click_option_decorator(decorator) == True, '@click.option should be is_click_option_decorator'
+    assert is_cli_decorator(decorator) == True, "@click.option should be is_cli_decorator (it is a click option for CLI)"

@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.10.1 — bugfix checkpoint
+
+- Fixed `is_cli_decorator()` to properly handle `@click.option` decorator consistently with `is_click_option_decorator()` 
+- Added `test_is_cli_decorator_and_is_click_option_decorator()` test to verify CLI decorator detection across various decorator patterns
+- Updated `is_cli_decorator()` to check module prefix before matching `option` attribute, preventing false positives for bare `@option`
 
 ## 1.9.0 — work-in-progress checkpoint
 
