@@ -1,18 +1,26 @@
 # Changelog
 
-## 1.11.0 — work-in-progress checkpoint
+## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
-## 1.10.0 — work-in-progress checkpoint
+## 1.11.1 — bugfix checkpoint
+
+- Fixed `analyze_source_path()` command generation to properly include function arguments as CLI parameters. The previous `option_params` check filtered argument names based on patterns like `"option"` or `"--option"`, which never matched actual Python function argument names (e.g., `name`, `count`). The fix simplifies command generation to include all function arguments as CLI parameters.
+
+## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.10.1 — bugfix checkpoint
 
-- Fixed `is_cli_decorator()` to properly handle `@click.option` decorator consistently with `is_click_option_decorator()` 
+- Fixed `is_cli_decorator()` to properly handle `@click.option` decorator consistently with `is_click_option_decorator()`
 - Added `test_is_cli_decorator_and_is_click_option_decorator()` test to verify CLI decorator detection across various decorator patterns
 - Updated `is_cli_decorator()` to check module prefix before matching `option` attribute, preventing false positives for bare `@option`
+
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.9.0 — work-in-progress checkpoint
 
@@ -28,8 +36,12 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
-## 1.6.0 — work-in-progress checkpoint
+## 1.6.2 — bugfix checkpoint
 
+- Fixed `get_click_option_name()` to properly handle `@click.option` decorators without parentheses
+- Added support for extracting option names from `@click.option("--name")` and `@option("--name")` decorators
+- Updated `analyze_python_file()` to include click option parameters in generated CLI commands
+- All existing tests pass (2/2)
 
 ## 1.6.1 — CLI generation fix
 
@@ -37,6 +49,8 @@ Partial code published for continued development. Known issues: STATUS.md.
 - Added support for extracting option names from `@click.option("--name")` and `@option("--name")` decorators
 - Updated `analyze_python_file()` to include click option parameters in generated CLI commands
 - All existing tests pass (2/2)
+
+## 1.6.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 

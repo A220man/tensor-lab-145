@@ -284,17 +284,12 @@ def analyze_source_path(source_path: str, language: str = None) -> dict:
         elif func.get("has_cli_decorator"):
             cmd_key = func["name"]
             if cmd_key not in seen_commands:
-                # Include click.option parameters if present
-                option_params = []
-                for arg in func.get("args", []):
-                    # Check if arg name suggests it's a click option
-                    arg_name = arg.get("name", "")
-                    if arg_name in ["option", "--option"] or arg_name.startswith("--"):
-                        option_params.append(arg)
+                # Generate CLI command parameters from function arguments
+                # since these represent the accepted options/parameters
                 commands.append({
                     "name": func["name"],
                     "description": func.get("docstring", ""),
-                    "parameters": func.get("args", []) + option_params,
+                    "parameters": func.get("args", []),
                     "source": "cli_decorator",
                 })
                 seen_commands.add(cmd_key)
